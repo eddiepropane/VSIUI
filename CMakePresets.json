@@ -1,0 +1,118 @@
+{
+    "version": 8,
+    "configurePresets": [
+        {
+            "name": "base-preset",
+            "hidden": true,
+            "generator": "Ninja",
+            "architecture": {
+                "value": "x64",
+                "strategy": "external"
+            },
+            "binaryDir": "${sourceDir}/out/build",
+            "installDir": "${sourceDir}/out/install"
+        },
+        {
+            "name": "MSVC-debug",
+            "inherits": "base-preset",
+            "displayName": "Visual Studio Build Tools 2022 - MSVC (Debug)",
+            "description": "MSVC compiler with Ninja generator (Debug)",
+            "cacheVariables": {
+                "CMAKE_CXX_COMPILER": "cl.exe",
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "MSVC-release",
+            "inherits": "base-preset",
+            "displayName": "Visual Studio Build Tools 2022 - MSVC (Release)",
+            "description": "MSVC compiler with Ninja generator (Release)",
+            "cacheVariables": {
+                "CMAKE_CXX_COMPILER": "cl.exe",
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "Clang-debug",
+            "inherits": "base-preset",
+            "displayName": "LLVM Clang 18+ (Debug)",
+            "description": "LLVM/Clang compiler with Ninja generator (Debug)",
+            "cacheVariables": {
+                "CMAKE_CXX_COMPILER": "clang-cl.exe",
+                "CMAKE_LINKER": "lld-link.exe",
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "Clang-release",
+            "inherits": "base-preset",
+            "displayName": "LLVM Clang 18+ (Release)",
+            "description": "LLVM/Clang compiler with Ninja generator (Release)",
+            "cacheVariables": {
+                "CMAKE_CXX_COMPILER": "clang-cl.exe",
+                "CMAKE_LINKER": "lld-link.exe",
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "GCC-debug",
+            "inherits": "base-preset",
+            "displayName": "GCC 11+ (Debug)",
+            "description": "GCC compiler on Linux (Debug)",
+            "generator": "Unix Makefiles",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "GCC-release",
+            "inherits": "base-preset",
+            "displayName": "GCC 11+ (Release)",
+            "description": "GCC compiler on Linux (Release)",
+            "generator": "Unix Makefiles",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "MSVC-debug",
+            "configurePreset": "MSVC-debug"
+        },
+        {
+            "name": "MSVC-release",
+            "configurePreset": "MSVC-release"
+        },
+        {
+            "name": "Clang-debug",
+            "configurePreset": "Clang-debug"
+        },
+        {
+            "name": "Clang-release",
+            "configurePreset": "Clang-release"
+        },
+        {
+            "name": "GCC-debug",
+            "configurePreset": "GCC-debug"
+        },
+        {
+            "name": "GCC-release",
+            "configurePreset": "GCC-release"
+        }
+    ],
+    "testPresets": [
+        {
+            "name": "MSVC-release",
+            "configurePreset": "MSVC-release"
+        },
+        {
+            "name": "Clang-release",
+            "configurePreset": "Clang-release"
+        },
+        {
+            "name": "GCC-release",
+            "configurePreset": "GCC-release"
+        }
+    ]
+}
