@@ -7,15 +7,15 @@
 
 ### Build & Compile
 
-- [ ] **BUILD-01**: Application builds successfully with MSVC on Windows
+- [x] **BUILD-01**: Application builds successfully with MSVC on Windows
 - [ ] **BUILD-02**: Application builds successfully with Clang on Windows
 - [ ] **BUILD-03**: Application builds successfully with GCC on Linux
 - [ ] **BUILD-04**: Application builds successfully with Clang on macOS
-- [ ] **BUILD-05**: Runtime DLLs (SDL3.dll) copied to output directory automatically
+- [x] **BUILD-05**: Runtime DLLs (SDL3.dll) copied to output directory automatically
 
 ### Application Lifecycle
 
-- [ ] **LIFE-01**: Application initializes all subsystems in correct order without errors
+- [x] **LIFE-01**: Application initializes all subsystems in correct order without errors
 - [ ] **LIFE-02**: Application main loop runs and renders frames at target framerate
 - [ ] **LIFE-03**: Application shuts down cleanly releasing all resources
 - [ ] **LIFE-04**: Window resize triggers swapchain rebuild without crashes
@@ -41,7 +41,7 @@
 
 ### Audio
 
-- [ ] **AUDIO-01**: SDL audio subsystem initializes and produces output
+- [x] **AUDIO-01**: SDL audio subsystem initializes and produces output
 - [ ] **AUDIO-02**: Procedural sound generation (dual-tone chimes) works
 
 ### Configuration
@@ -96,12 +96,12 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| BUILD-01 | Phase 1 | Pending |
+| BUILD-01 | Phase 1 | Complete |
 | BUILD-02 | Phase 1 | Pending |
 | BUILD-03 | Phase 1 | Pending |
 | BUILD-04 | Phase 1 | Pending |
-| BUILD-05 | Phase 1 | Pending |
-| LIFE-01 | Phase 1 | Pending |
+| BUILD-05 | Phase 1 | Complete |
+| LIFE-01 | Phase 1 | Complete |
 | LIFE-02 | Phase 1 | Pending |
 | LIFE-03 | Phase 1 | Pending |
 | LIFE-04 | Phase 1 | Pending |
@@ -115,7 +115,7 @@
 | SYSTEM-01 | Phase 1 | Pending |
 | SYSTEM-02 | Phase 1 | Pending |
 | SYSTEM-03 | Phase 1 | Pending |
-| AUDIO-01 | Phase 1 | Pending |
+| AUDIO-01 | Phase 1 | Complete |
 | AUDIO-02 | Phase 1 | Pending |
 | CONFIG-01 | Phase 1 | Pending |
 | CONFIG-02 | Phase 1 | Pending |
