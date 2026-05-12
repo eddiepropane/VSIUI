@@ -1,14 +1,30 @@
 #include "config.hpp"
 
+#include <SDL3/SDL.h>
 #include <fstream>
 #include <iostream>
 #include <nlohmann/json.hpp>
 
 namespace app {
 
+// Resolve config file path to executable directory for portability
+static std::string ResolveConfigPath(const std::string& filename)
+{
+    // Try executable directory first (works when app is copied to any location)
+    char* baseDir = SDL_GetBasePath();
+    if (baseDir) {
+        std::string fullPath = std::string(baseDir) + filename;
+        SDL_free(baseDir);
+        return fullPath;
+    }
+    // Fallback to current working directory
+    return filename;
+}
+
 bool Config::Load(const std::string& filepath)
 {
-    std::ifstream file(filepath);
+    const std::string resolvedPath = ResolveConfigPath(filepath);
+    std::ifstream file(resolvedPath);
     if (!file.is_open()) {
         // It's normal for the file to not exist on first run.
         return false;
@@ -52,7 +68,8 @@ bool Config::Save(const std::string& filepath) const
         j["vsyncMode"] = vsyncMode;
         j["targetFPS"] = targetFPS;
 
-        std::ofstream file(filepath);
+        const std::string resolvedPath = ResolveConfigPath(filepath);
+        std::ofstream file(resolvedPath);
         if (!file.is_open()) {
             return false;
         }
