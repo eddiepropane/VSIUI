@@ -11,7 +11,7 @@ namespace app {
 static std::string ResolveConfigPath(const std::string& filename)
 {
     // Try executable directory first (works when app is copied to any location)
-    const char* baseDir = SDL_GetBasePath();
+    char* baseDir = const_cast<char*>(SDL_GetBasePath());
     if (baseDir) {
         std::string fullPath = std::string(baseDir) + filename;
         SDL_free(baseDir);
