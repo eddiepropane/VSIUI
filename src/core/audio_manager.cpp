@@ -1,5 +1,6 @@
 #include "audio_manager.hpp"
 #include "logger.hpp"
+#include <mutex>
 #include <vector>
 #include <cmath>
 
@@ -48,17 +49,23 @@ void AudioManager::Shutdown()
         return;
 
     Logger::Info("AudioManager: Shutting down SDL3 audio output");
-    if (m_stream)
     {
-        SDL_DestroyAudioStream(m_stream);
-        m_stream = nullptr;
+        std::lock_guard<std::mutex> lock(m_streamMutex);
+        if (m_stream)
+        {
+            SDL_DestroyAudioStream(m_stream);
+            m_stream = nullptr;
+        }
     }
 }
 
 void AudioManager::PlayNotificationChime()
 {
-    if (!m_stream || !m_initialized)
-        return;
+    {
+        std::lock_guard<std::mutex> lock(m_streamMutex);
+        if (!m_stream || !m_initialized)
+            return;
+    }
 
     Logger::Debug("AudioManager: Synthesizing procedural dual-tone notification chime");
 
@@ -105,13 +112,14 @@ void AudioManager::PlayNotificationChime()
     }
 
     // Feed generated samples into SDL stream buffer safely
-    if (!SDL_PutAudioStreamData(m_stream, samples.data(), static_cast<int>(samples.size() * sizeof(float))))
     {
-        Logger::Warning(std::string("AudioManager: Failed to queue chime audio samples: ") + SDL_GetError());
+        std::lock_guard<std::mutex> lock(m_streamMutex);
+        if (!SDL_PutAudioStreamData(m_stream, samples.data(), static_cast<int>(samples.size() * sizeof(float))))
+        {
+            Logger::Warning(std::string("AudioManager: Failed to queue chime audio samples: ") + SDL_GetError());
+        }
+        SDL_ResumeAudioStreamDevice(m_stream);
     }
-
-    // Ensure device stream progresses active buffers
-    SDL_ResumeAudioStreamDevice(m_stream);
 }
 
 } // namespace app

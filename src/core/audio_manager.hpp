@@ -2,6 +2,7 @@
 
 #include <SDL3/SDL.h>
 #include <atomic>
+#include <mutex>
 
 namespace app {
 
@@ -29,6 +30,7 @@ public:
 private:
     SDL_AudioStream* m_stream = nullptr;
     std::atomic<bool> m_initialized = false;
+    std::mutex m_streamMutex;
 };
 
 } // namespace app
