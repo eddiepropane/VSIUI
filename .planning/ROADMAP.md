@@ -1,4 +1,4 @@
-# Roadmap: gui-test-app
+# Roadmap: VSIUI (Vulkan-SDL3-ImGui UI)
 
 **Created:** 2026-05-12
 **Current Milestone:** v1.0 SHIPPED 2026-05-12

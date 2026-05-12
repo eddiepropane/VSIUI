@@ -1,4 +1,4 @@
-# Milestones — gui-test-app
+# Milestones — VSIUI (Vulkan-SDL3-ImGui UI)
 
 ## v1.0 Build & Validate Foundation
 
@@ -7,7 +7,7 @@
 **Git range:** 926a8d6 → 53d5462 (13 commits)
 **Files changed:** 18 | **LOC:** +1,471 / -14
 
-**Delivered:** Stable GUI foundation with Vulkan rendering, ImGui UI, and multi-threaded architecture — all subsystems verified operational on Windows (MSVC).
+**Delivered:** VSIUI — Stable GUI foundation with Vulkan rendering, ImGui UI, and multi-threaded architecture — all subsystems verified operational on Windows (MSVC).
 
 **Key accomplishments:**
 - Fixed CMake output directory conflicts and established centralized `build/${CONFIG}/` layout

@@ -9,8 +9,8 @@ requires:
   - phase: 01-build-validate-foundation
     provides: Fixed CMake output directory configuration, VulkanContext MinImageCount getter, audio init error handling
 provides:
-  - Debug build verified — gui-test-app.exe + SDL3.dll in build/Debug/{bin,lib}/
-  - Release build verified — gui-test-app.exe + SDL3.dll in build/Release/{bin,lib}/
+  - Debug build verified — VSIUI.exe + SDL3.dll in build/Debug/{bin,lib}/
+  - Release build verified — VSIUI.exe + SDL3.dll in build/Release/{bin,lib}/
 affects: [01-build-validate-foundation]
 
 # Tech tracking
@@ -50,8 +50,8 @@ completed: 2026-05-12
 - **Files modified:** 1
 
 ## Accomplishments
-- Debug x64 build succeeded — gui-test-app.exe (3.8MB) + SDL3.dll in build/Debug/{bin,lib}/
-- Release x64 build succeeded — gui-test-app.exe (1.3MB) + SDL3.dll in build/Release/{bin,lib}/
+- Debug x64 build succeeded — VSIUI.exe (3.8MB) + SDL3.dll in build/Debug/{bin,lib}/
+- Release x64 build succeeded — VSIUI.exe (1.3MB) + SDL3.dll in build/Release/{bin,lib}/
 - CMakePresets.json fix applied — binaryDir changed from out/build to build
 - SDL3.dll automatically copied via CMake POST_BUILD step in both configurations
 
@@ -59,8 +59,8 @@ completed: 2026-05-12
 
 Each task was committed atomically:
 
-1. **Task 1: Build Debug configuration** - Verified build/Debug/bin/gui-test-app.exe + SDL3.dll
-2. **Task 2: Build Release configuration** - Verified build/Release/bin/gui-test-app.exe + SDL3.dll
+1. **Task 1: Build Debug configuration** - Verified build/Debug/bin/VSIUI.exe + SDL3.dll
+2. **Task 2: Build Release configuration** - Verified build/Release/bin/VSIUI.exe + SDL3.dll
 3. **Task 3: Verify build artifacts and DLL copy** - All 4 artifacts confirmed (2 exes + 2 DLLs)
 
 **Plan metadata:** `f8c13c4` (docs: complete Plan 01-02)

@@ -111,7 +111,7 @@ src/
 
 ## Project Context
 
-**Project:** gui-test-app — Start of fresh application building a stable and performant GUI for future use.
+**Project:** VSIUI (Vulkan-SDL3-ImGui UI) — Stable GUI foundation for future applications.
 **Stack:** SDL3 (windowing/input), Vulkan (rendering), ImGui (UI), CMake + Ninja (build)
 **Platform:** Windows first (MSVC), Linux/macOS later
 

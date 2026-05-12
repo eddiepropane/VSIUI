@@ -12,7 +12,7 @@ progress:
   percent: 100
 ---
 
-# STATE.md - gui-test-app
+# STATE.md - VSIUI (Vulkan-SDL3-ImGui UI)
 
 ## Project Reference
 

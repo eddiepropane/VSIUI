@@ -1,4 +1,4 @@
-# gui-test-app
+# VSIUI (Vulkan-SDL3-ImGui UI)
 
 ## Current State
 
@@ -8,7 +8,7 @@
 
 ## What This Is
 
-gui-test-app is a base GUI application using SDL3, Vulkan, and ImGui that provides a stable, performant foundation for future applications development. It runs on Windows (primary), Linux, and macOS with a multi-threaded architecture featuring dedicated UI, render, and background task subsystems.
+VSIUI (Vulkan-SDL3-ImGui UI) is a base GUI application using SDL3, Vulkan, and ImGui that provides a stable, performant foundation for future applications development. It runs on Windows (primary), Linux, and macOS with a multi-threaded architecture featuring dedicated UI, render, and background task subsystems.
 
 **v1.0 delivered:** All core subsystems verified operational — Vulkan rendering, ImGui UI, input capture, system tray, audio, configuration, logging, and background task queue.
 
@@ -94,8 +94,8 @@ A stable, cross-platform GUI foundation with Vulkan rendering, ImGui UI, and mul
 - Thread-safe logger with ring buffer
 
 **v1.0 build output:**
-- `build/Debug/bin/gui-test-app.exe` (3.8MB) + `build/Debug/lib/SDL3.dll`
-- `build/Release/bin/gui-test-app.exe` (1.3MB) + `build/Release/lib/SDL3.dll`
+- `build/Debug/bin/VSIUI.exe` (3.8MB) + `build/Debug/lib/SDL3.dll`
+- `build/Release/bin/VSIUI.exe` (1.3MB) + `build/Release/lib/SDL3.dll`
 
 **Key Decisions:**
 

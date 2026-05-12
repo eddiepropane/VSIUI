@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(gui-test-app LANGUAGES CXX)
+project(VSIUI LANGUAGES CXX)
 
 # =============================================================================
 # C++20 Standard
@@ -33,11 +33,11 @@ include(cmake/NlohmannJson.cmake)
 # =============================================================================
 # Executable
 # =============================================================================
-add_executable(gui-test-app)
+add_executable(VSIUI)
 
 add_subdirectory(src)
 
-target_link_libraries(gui-test-app PRIVATE 
+target_link_libraries(VSIUI PRIVATE 
     imgui_core 
     imgui_impl
     SDL3::SDL3
@@ -51,10 +51,10 @@ target_link_libraries(gui-test-app PRIVATE
 # We use $<TARGET_RUNTIME_DLLS:tgt> to automatically collect any required shared libraries
 # from our linked dependencies (like SDL3.dll if it was built as shared).
 add_custom_command(
-    TARGET gui-test-app POST_BUILD
+    TARGET VSIUI POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_if_different
-        $<TARGET_RUNTIME_DLLS:gui-test-app>
-        $<TARGET_FILE_DIR:gui-test-app>
+        $<TARGET_RUNTIME_DLLS:VSIUI>
+        $<TARGET_FILE_DIR:VSIUI>
     COMMAND_EXPAND_LISTS
     COMMENT "Copying runtime DLLs to output directory"
 )
