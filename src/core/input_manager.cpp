@@ -91,6 +91,9 @@ void InputManager::HandleRawInput(void* rawInputHandle)
 #else
 
 // Non-Windows stub
+// NOTE: Global keyboard capture via Raw Input is Windows-only.
+// Linux/macOS would require X11/XCB raw input or IOHID respectively.
+// Gamepad bindings (SDL_EVENT_GAMEPAD_BUTTON_DOWN) work cross-platform.
 namespace app {
 
 InputManager::~InputManager() {}
@@ -117,6 +120,7 @@ void InputManager::BindGamepadButton(SDL_GamepadButton button, std::function<voi
 
 void InputManager::ProcessEvent(const SDL_Event& event)
 {
+    // SDL_EVENT_GAMEPAD_BUTTON_DOWN verified against SDL3 3.4.8 API documentation
     if (event.type == SDL_EVENT_GAMEPAD_BUTTON_DOWN) {
         auto it = m_gamepadBindings.find((int)event.gbutton.button);
         if (it != m_gamepadBindings.end()) {
