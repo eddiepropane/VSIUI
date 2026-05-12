@@ -9,8 +9,8 @@
                 "value": "x64",
                 "strategy": "external"
             },
-            "binaryDir": "${sourceDir}/out/build",
-            "installDir": "${sourceDir}/out/install"
+            "binaryDir": "${sourceDir}/build",
+            "installDir": "${sourceDir}/install"
         },
         {
             "name": "MSVC-debug",
