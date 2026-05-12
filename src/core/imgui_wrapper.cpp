@@ -82,7 +82,7 @@ void ImGuiContext::Initialize(SDL_Window* window, VulkanContext& vulkanCtx)
     init_info.QueueFamily = vulkanCtx.GetQueueFamily();
     init_info.Queue = vulkanCtx.GetQueue();
     init_info.DescriptorPool = vulkanCtx.GetDescriptorPool();
-    init_info.MinImageCount = 2;
+    init_info.MinImageCount = vulkanCtx.GetMinImageCount();
     init_info.ImageCount = vulkanCtx.GetWindowData()->ImageCount;
     init_info.PipelineInfoMain.RenderPass = vulkanCtx.GetWindowData()->RenderPass;
     init_info.PipelineInfoMain.Subpass = 0;

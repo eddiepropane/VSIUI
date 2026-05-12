@@ -58,6 +58,10 @@ public:
     void SetVSyncMode(int mode);
     int GetVSyncMode() const { return m_vsyncMode; }
 
+    // MinImageCount accessor (used by ImGui backend initialization)
+    uint32_t GetMinImageCount() const { return m_minImageCount; }
+    void SetMinImageCount(uint32_t count) { m_minImageCount = count; }
+
     // Shutdown: destroy all Vulkan resources in reverse order
     void Shutdown();
 
