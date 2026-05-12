@@ -11,8 +11,6 @@ namespace app {
 // =============================================================================
 // Constructor / Destructor
 // =============================================================================
-// Constructor / Destructor
-// =============================================================================
 VulkanContext::VulkanContext() = default;
 VulkanContext::~VulkanContext()
 {
@@ -250,6 +248,9 @@ bool VulkanContext::CreateSurfaceAndSwapchain(SDL_Window* window, int width, int
 // =============================================================================
 void VulkanContext::RebuildSwapchain(int width, int height)
 {
+    // Wait for all in-flight frames to complete before destroying resources
+    vkDeviceWaitIdle(m_device);
+
     // Critical: Set MinImageCount BEFORE CreateOrResizeWindow for Mailbox mode
     // (RESEARCH.md Pattern 2)
     ImGui_ImplVulkan_SetMinImageCount(m_minImageCount);
@@ -278,6 +279,7 @@ void VulkanContext::SetVSyncMode(int mode)
 
         if (newMode != m_windowData.PresentMode)
         {
+            vkDeviceWaitIdle(m_device);
             m_windowData.PresentMode = newMode;
             m_swapChainRebuild = true;
         }
@@ -429,7 +431,7 @@ void VulkanContext::EndFrameAndPresent()
     present_info.pImageIndices = &m_windowData.FrameIndex;
     
     err = vkQueuePresentKHR(m_queue, &present_info);
-    if (err == VK_ERROR_OUT_OF_DATE_KHR || err == VK_SUBOPTIMAL_KHR)
+    if (err == VK_ERROR_OUT_OF_DATE_KHR || err == VK_SUBOPTIMAL_KHR || err == VK_NOT_READY)
     {
         m_swapChainRebuild = true;
     }
