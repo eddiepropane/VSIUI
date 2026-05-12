@@ -61,6 +61,9 @@ void ImGuiContext::Initialize(SDL_Window* window, VulkanContext& vulkanCtx)
 
     // Get display content scale
     int displayIndex = SDL_GetPrimaryDisplay();
+    if (displayIndex < 0) {
+        displayIndex = 0;
+    }
     float scale = SDL_GetDisplayContentScale(displayIndex);
 
     // Apply scale
