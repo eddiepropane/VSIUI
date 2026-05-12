@@ -119,4 +119,30 @@ src/
 - Real-time rendering at target framerate
 - Vulkan swapchain + framebuffers must be recreated on window resize
 
+## GSD Workflow
+
+This project uses the Get Shit Done (GSD) workflow for phased development.
+
+**Current state:** Phase 1 - Build & Validate Foundation
+**Mode:** YOLO (auto-approve)
+**Granularity:** Standard (5-8 phases, 3-5 plans each)
+
+**Planning artifacts:**
+- `.planning/PROJECT.md` — Project context and requirements
+- `.planning/REQUIREMENTS.md` — Scoped v1 requirements with REQ-IDs
+- `.planning/ROADMAP.md` — Phase structure with success criteria
+- `.planning/STATE.md` — Current phase and milestone tracking
+- `.planning/config.json` — Workflow preferences
+
+**Workflow commands:**
+- `/gsd-discuss-phase 1` — Gather context and clarify approach
+- `/gsd-plan-phase 1` — Skip discussion, plan directly
+- `/gsd-complete-milestone` — Archive completed milestone
+
+**Execution rules:**
+- Read `.planning/STATE.md` and `.planning/ROADMAP.md` before planning
+- Follow requirements from `.planning/REQUIREMENTS.md`
+- All 30 requirements map to Phase 1 (Build & Validate)
+- Verify work against success criteria in ROADMAP.md
+
 
