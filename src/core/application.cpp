@@ -77,7 +77,9 @@ bool Application::Initialize() {
   }
 
   // 2. Initialize audio subsystem (requires SDL audio subsystem initialized)
-  m_audioManager.Initialize();
+   if (!m_audioManager.Initialize()) {
+     Logger::Warning("AudioManager: Audio subsystem unavailable — continuing without audio");
+   }
 
   // 3. Create the SDL window
   m_window = CreateWindow();
