@@ -1,9 +1,9 @@
 ---
 gsd_state_version: 1.0
 milestone: v1.0
-milestone_name: milestone
-status: unknown
-last_updated: "2026-05-12T18:13:56.700Z"
+milestone_name: Build & Validate Foundation
+status: complete
+last_updated: "2026-05-12T21:16:00.000Z"
 progress:
   total_phases: 1
   completed_phases: 1
@@ -19,47 +19,43 @@ progress:
 See: .planning/PROJECT.md (updated 2026-05-12)
 
 **Core value:** A stable, cross-platform GUI foundation with Vulkan rendering, ImGui UI, and multi-threaded architecture that can be reused as the starting point for any future application.
-**Current focus:** Phase 1 - Build & Validate Foundation
+**Current focus:** Planning next milestone
 
-## Current Phase
+## Milestone Status
 
-**Phase 1: Build & Validate Foundation**
+| Milestone | Status | Phases | Shipped |
+|-----------|--------|--------|---------|
+| v1.0 Build & Validate Foundation | ✅ Complete | 1/1 | 2026-05-12 |
 
-| Attribute | Value |
-|-----------|-------|
-| Status | ✓ Complete |
-| Goal | Verify the existing codebase builds and runs correctly on Windows (MSVC), with all subsystems operational |
-| Requirements | BUILD-01, BUILD-02, BUILD-05, LIFE-01, LIFE-02, LIFE-03, LIFE-04, RENDER-01, RENDER-02, RENDER-03, RENDER-04, INPUT-01, INPUT-02, INPUT-03, SYSTEM-01, SYSTEM-02, SYSTEM-03, AUDIO-01, AUDIO-02, CONFIG-01, CONFIG-02, CONFIG-03, LOG-01, LOG-02, LOG-03, TASK-01, TASK-02, TASK-03 |
-| Success Criteria | 10 criteria (all passed) |
-| Plans | 01-01 ✓ (Wave 1), 01-02 ✓ (Wave 2), 01-03 ✓ (Wave 3) |
+## Shipped: v1.0 Build & Validate Foundation
 
-## Milestone Progress
-
-| Milestone | Status | Phases |
-|-----------|--------|--------|
-| Milestone 1 | In Progress | Phase 1 |
+- All 30 v1 requirements validated or dropped (BUILD-03, BUILD-04 deferred to v2)
+- Debug (3.8MB) and Release (1.3MB) x64 builds verified
+- Application launches, renders ImGui, handles resize without crash
+- All subsystems operational: tray, audio, config, logger, task manager
+- 18 files changed, +1,471/-14 lines, 13 commits
 
 ## Active Decisions
 
 | Decision | Status | Notes |
 |----------|--------|-------|
-| Windows primary platform | Active | MSVC + Ninja |
+| Windows primary platform | Active | MSVC + Visual Studio generator |
 | Vulkan rendering | Active | Mailbox presentation, VRR optimized |
 | ImGui immediate mode | Active | Vulkan backend |
 | Multi-threaded architecture | Active | TaskManager worker pool |
+| build/ output layout | Active | Replaced out/ directory |
 
 ## Blockers
 
 (None)
 
-## Notes
+## Deferred Items
 
-- All source code exists in src/ directory
-- CMake build system configured with find_package > FetchContent pattern
-- Dependencies (SDL3, Vulkan, ImGui, nlohmann/json) installed and builds verified
-- Cross-platform support (Linux/macOS) deferred to v2
-- Phase 1 complete: all 10 success criteria passed in Debug and Release
+- BUILD-03: GCC on Linux — deferred to v2
+- BUILD-04: Clang on macOS — deferred to v2
+- RENDER-01: Vulkan instance/device/swapchain explicit verification — claimed via runtime validation
+- RENDER-03: VRR mailbox mode explicit verification — claimed via runtime validation
 
 ---
 *State initialized: 2026-05-12*
-*Last updated: 2026-05-12 after Phase 1 complete*
+*Last updated: 2026-05-12 after v1.0 milestone completion*
