@@ -6,6 +6,7 @@
 #include <imgui.h>
 #include <imgui_impl_sdl3.h>
 
+#include <chrono>
 #include <iostream>
 #include <stdio.h>
 
@@ -28,9 +29,12 @@ Application::~Application() { Shutdown(); }
 // =============================================================================
 
 SDL_Window *Application::CreateWindow() {
-  // Get display content scale for HiDPI-aware dimensions (RESEARCH.md
-  // anti-pattern)
+  // Get display content scale for HiDPI-aware dimensions
   int displayIndex = SDL_GetPrimaryDisplay();
+  if (displayIndex < 0) {
+    Logger::Warning("SDL_GetPrimaryDisplay failed, using fallback");
+    displayIndex = 0;
+  }
   float scale = SDL_GetDisplayContentScale(displayIndex);
 
   // Set scaled window dimensions
@@ -52,6 +56,9 @@ SDL_Window *Application::CreateWindow() {
   // Center window on screen
   SDL_SetWindowPosition(m_window, SDL_WINDOWPOS_CENTERED,
                         SDL_WINDOWPOS_CENTERED);
+
+  // Cache window ID for event filtering
+  m_windowID = SDL_GetWindowID(m_window);
 
   return m_window;
 }
@@ -142,7 +149,7 @@ int Application::Run() {
       if (event.type == SDL_EVENT_QUIT)
         done = true;
       if (event.type == SDL_EVENT_WINDOW_CLOSE_REQUESTED &&
-          event.window.windowID == SDL_GetWindowID(m_window)) {
+          event.window.windowID == m_windowID) {
         if (m_config.closeToTray) {
           Logger::Info("Application: Window closed to tray");
           m_audioManager.PlayNotificationChime();
@@ -152,9 +159,9 @@ int Application::Run() {
         }
       }
       if (event.type == SDL_EVENT_WINDOW_MINIMIZED &&
-          event.window.windowID == SDL_GetWindowID(m_window)) {
+          event.window.windowID == m_windowID) {
         if (m_config.minimizeToTray &&
-            (SDL_GetTicks() - m_lastRestoreTime > 500)) {
+            (SDL_GetTicksNS() - m_lastRestoreTime > 500'000'000ULL)) {
           Logger::Info("Application: Window minimized to tray");
           m_audioManager.PlayNotificationChime();
           SDL_HideWindow(m_window);
@@ -162,7 +169,7 @@ int Application::Run() {
       }
     }
 
-    // Skip rendering when minimized or hidden (RESEARCH.md anti-pattern)
+    // Skip rendering when minimized or hidden
     SDL_WindowFlags windowFlags = SDL_GetWindowFlags(m_window);
     if ((windowFlags & SDL_WINDOW_MINIMIZED) ||
         (windowFlags & SDL_WINDOW_HIDDEN)) {
@@ -184,10 +191,11 @@ int Application::Run() {
       if (elapsed < targetDurationNs) {
         Uint64 remainingNs = targetDurationNs - elapsed;
         if (remainingNs > 2'000'000ULL) {
-          SDL_Delay(static_cast<Uint32>((remainingNs - 1'000'000ULL) / 1'000'000ULL));
+          std::this_thread::sleep_for(std::chrono::nanoseconds(remainingNs - 1'000'000ULL));
         }
+        // Brief yield to avoid busy-waiting at the boundary
         while (SDL_GetTicksNS() - m_lastFrameTimeNs < targetDurationNs) {
-          // spin
+          std::this_thread::yield();
         }
       }
     }
@@ -468,7 +476,7 @@ void Application::DestroyTray() {
 void Application::RestoreFromTray() {
   if (m_window) {
     Logger::Info("Application: Restored window from system tray");
-    m_lastRestoreTime = SDL_GetTicks();
+    m_lastRestoreTime = SDL_GetTicksNS();
     SDL_ShowWindow(m_window);
     SDL_RestoreWindow(m_window);
     SDL_RaiseWindow(m_window);
