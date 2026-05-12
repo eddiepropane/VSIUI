@@ -64,7 +64,7 @@ void Logger::DrawConsole(bool* p_open)
     ImGui::SameLine();
     bool copyToClipboard = ImGui::Button("Copy");
     ImGui::SameLine();
-    ImGui::SeparatorEx(ImGuiSeparatorFlags_Vertical);
+    ImGui::Dummy(ImVec2(12, 0));
     ImGui::SameLine();
     ImGui::Checkbox("Info", &filterInfo);
     ImGui::SameLine();
@@ -74,7 +74,7 @@ void Logger::DrawConsole(bool* p_open)
     ImGui::SameLine();
     ImGui::Checkbox("Debug", &filterDebug);
     ImGui::SameLine();
-    ImGui::SeparatorEx(ImGuiSeparatorFlags_Vertical);
+    ImGui::Dummy(ImVec2(12, 0));
     ImGui::SameLine();
     ImGui::Checkbox("Auto-Scroll", &autoScroll);
 
