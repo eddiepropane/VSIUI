@@ -64,20 +64,22 @@ bool Application::Initialize() {
   Logger::Info("Application: Bootstrapping framework infrastructure");
 
   // Initialize auxiliary background foundations
-  m_audioManager.Initialize();
   m_taskManager.Initialize();
 
   // 0. Load config
   m_config.Load("config.json");
   m_vulkan.SetVSyncMode(m_config.vsyncMode);
 
-  // 1. Initialize SDL for video and gamepad
+  // 1. Initialize SDL for video, gamepad, and audio
   SDL_SetHint(SDL_HINT_JOYSTICK_ALLOW_BACKGROUND_EVENTS, "1");
-  if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMEPAD)) {
+  if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMEPAD | SDL_INIT_AUDIO)) {
     throw std::runtime_error(std::string("SDL_Init: ") + SDL_GetError());
   }
 
-  // 2. Create the SDL window
+  // 2. Initialize audio subsystem (requires SDL audio subsystem initialized)
+  m_audioManager.Initialize();
+
+  // 3. Create the SDL window
   m_window = CreateWindow();
 
   // 3. Initialize Vulkan: instance, device, descriptor pool
