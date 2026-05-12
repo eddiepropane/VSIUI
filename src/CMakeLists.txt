@@ -1,5 +1,5 @@
 # =============================================================================
-# Source file registration for gui-test-app
+# Source file registration for VSIUI
 # =============================================================================
 # Included by root CMakeLists.txt via add_subdirectory(src).
 # Keeps the root CMakeLists.txt clean and makes it easy to add new sources.
@@ -26,4 +26,4 @@ set(CONFIG_SOURCES
 list(APPEND SOURCES ${CONFIG_SOURCES})
 
 # Add to executable
-target_sources(gui-test-app PRIVATE ${SOURCES})
+target_sources(VSIUI PRIVATE ${SOURCES})

@@ -1,5 +1,5 @@
 # =============================================================================
-# Compiler Options — gui-test-app
+# Compiler Options — VSIUI
 # =============================================================================
 # Configures MSVC-specific flags per AGENTS.md conventions.
 # Also provides GCC/Clang fallback flags for future Linux/macOS support.
