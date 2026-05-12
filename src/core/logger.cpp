@@ -66,17 +66,17 @@ void Logger::DrawConsole(bool* p_open)
     ImGui::SameLine();
     ImGui::Dummy(ImVec2(12, 0));
     ImGui::SameLine();
-    ImGui::Checkbox("Info", &filterInfo);
+    ImGui::Checkbox("Info", &filterInfo, ImGuiCond_FirstUseEver);
     ImGui::SameLine();
-    ImGui::Checkbox("Warning", &filterWarning);
+    ImGui::Checkbox("Warning", &filterWarning, ImGuiCond_FirstUseEver);
     ImGui::SameLine();
-    ImGui::Checkbox("Error", &filterError);
+    ImGui::Checkbox("Error", &filterError, ImGuiCond_FirstUseEver);
     ImGui::SameLine();
-    ImGui::Checkbox("Debug", &filterDebug);
+    ImGui::Checkbox("Debug", &filterDebug, ImGuiCond_FirstUseEver);
     ImGui::SameLine();
     ImGui::Dummy(ImVec2(12, 0));
     ImGui::SameLine();
-    ImGui::Checkbox("Auto-Scroll", &autoScroll);
+    ImGui::Checkbox("Auto-Scroll", &autoScroll, ImGuiCond_FirstUseEver);
 
     ImGui::Separator();
 
