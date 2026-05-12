@@ -83,12 +83,12 @@ private:
     float m_clearR = 0.45f;
     float m_clearG = 0.55f;
     float m_clearB = 0.60f;
-    float m_clearA = 1.00f;
     int m_frameCounter = 0;
 
     // Config and state
     app::Config m_config;
     bool m_quitRequested = false;
+    SDL_WindowID m_windowID = 0;
     Uint64 m_lastRestoreTime = 0;
     Uint64 m_lastFrameTimeNs = 0;
 
