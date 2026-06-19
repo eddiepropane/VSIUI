@@ -202,7 +202,6 @@ int Application::Run() {
     m_lastFrameTimeNs = SDL_GetTicksNS();
   }
 
-  Shutdown();
   return 0;
 }
 
