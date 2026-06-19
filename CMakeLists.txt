@@ -46,15 +46,18 @@ target_link_libraries(VSIUI PRIVATE
 )
 
 # =============================================================================
-# Post-build: Copy DLLs to output directory
+# Post-build: Copy DLLs to output directory (Windows only)
 # =============================================================================
-# We use $<TARGET_RUNTIME_DLLS:tgt> to automatically collect any required shared libraries
-# from our linked dependencies (like SDL3.dll if it was built as shared).
-add_custom_command(
-    TARGET VSIUI POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E copy_if_different
-        $<TARGET_RUNTIME_DLLS:VSIUI>
-        $<TARGET_FILE_DIR:VSIUI>
-    COMMAND_EXPAND_LISTS
-    COMMENT "Copying runtime DLLs to output directory"
-)
+# On Windows, shared libraries (.dll) must sit next to the .exe to be found at runtime.
+# On Linux, shared libraries (.so) are resolved via RPATH, so no copy is needed.
+# $<TARGET_RUNTIME_DLLS:tgt> is empty on non-Windows, which would break copy_if_different.
+if(WIN32)
+    add_custom_command(
+        TARGET VSIUI POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+            $<TARGET_RUNTIME_DLLS:VSIUI>
+            $<TARGET_FILE_DIR:VSIUI>
+        COMMAND_EXPAND_LISTS
+        COMMENT "Copying runtime DLLs to output directory"
+    )
+endif()
