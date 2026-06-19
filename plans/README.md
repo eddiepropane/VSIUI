@@ -11,7 +11,7 @@ honor its STOP conditions, and update your row when done.
 | 001  | Rename TaskManager to TaskQueue | P2 | S | — | DONE |
 | 002  | Extract present mode selection helper | P3 | S | — | TODO |
 | 003  | Remove redundant Shutdown call in Run | P3 | S | — | DONE |
-| 004  | Add exception safety to Vulkan frame path | P1 | M | — | TODO |
+| 004  | Add exception safety to Vulkan frame path | P1 | M | — | DONE |
 | 005  | Add GitHub Actions CI/CD pipeline | P2 | M | — | TODO |
 | 006  | Add unit tests for Config, TaskManager, Logger | P2 | L | 001 | TODO |
 | 007  | Move config save off render thread | P3 | S | — | DONE |
