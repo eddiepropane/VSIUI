@@ -14,7 +14,7 @@ set(CORE_SOURCES
     core/application.cpp
     core/input_manager.cpp
     core/logger.cpp
-    core/task_manager.cpp
+    core/task_queue.cpp
     core/audio_manager.cpp
 )
 list(APPEND SOURCES ${CORE_SOURCES})

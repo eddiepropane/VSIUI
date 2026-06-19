@@ -10,7 +10,7 @@
 #include "../config/config.hpp"
 #include "input_manager.hpp"
 #include "logger.hpp"
-#include "task_manager.hpp"
+#include "task_queue.hpp"
 #include "audio_manager.hpp"
 
 namespace app {
@@ -73,7 +73,7 @@ private:
     app::VulkanContext m_vulkan;
     app::ImGuiContext m_imgui;
     app::InputManager m_inputManager;
-    app::TaskManager m_taskManager;
+    app::TaskQueue m_taskQueue;
     app::AudioManager m_audioManager;
 
     // UI state

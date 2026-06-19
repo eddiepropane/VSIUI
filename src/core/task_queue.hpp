@@ -11,19 +11,19 @@
 
 namespace app {
 
-// TaskManager: thread pool managing background worker thread execution using C++20 jthread
+// TaskQueue: single-threaded task queue with future-based result retrieval
 // Implements clean std::future return semantics for simple task synchronization
-class TaskManager
+class TaskQueue
 {
 public:
-    TaskManager();
-    ~TaskManager();
+    TaskQueue();
+    ~TaskQueue();
 
     // Non-copyable, non-movable
-    TaskManager(const TaskManager&) = delete;
-    TaskManager& operator=(const TaskManager&) = delete;
-    TaskManager(TaskManager&&) = delete;
-    TaskManager& operator=(TaskManager&&) = delete;
+    TaskQueue(const TaskQueue&) = delete;
+    TaskQueue& operator=(const TaskQueue&) = delete;
+    TaskQueue(TaskQueue&&) = delete;
+    TaskQueue& operator=(TaskQueue&&) = delete;
 
     // Initialize worker thread
     void Initialize();

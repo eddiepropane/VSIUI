@@ -1,33 +1,33 @@
-#include "task_manager.hpp"
+#include "task_queue.hpp"
 #include "logger.hpp"
 #include <iostream>
 
 namespace app {
 
-TaskManager::TaskManager() = default;
+TaskQueue::TaskQueue() = default;
 
-TaskManager::~TaskManager()
+TaskQueue::~TaskQueue()
 {
     Shutdown();
 }
 
-void TaskManager::Initialize()
+void TaskQueue::Initialize()
 {
     if (m_initialized.exchange(true))
         return;
 
-    Logger::Info("TaskManager: Initializing background worker thread pool");
+    Logger::Info("TaskQueue: Initializing background worker thread");
     m_workerThread = std::make_unique<std::jthread>([this](std::stop_token stoken) {
         WorkerLoop(stoken);
     });
 }
 
-void TaskManager::Shutdown()
+void TaskQueue::Shutdown()
 {
     if (!m_initialized.exchange(false))
         return;
 
-    Logger::Info("TaskManager: Shutting down worker thread pool");
+    Logger::Info("TaskQueue: Shutting down worker thread");
     if (m_workerThread && m_workerThread->joinable())
     {
         m_workerThread->request_stop();
@@ -37,9 +37,9 @@ void TaskManager::Shutdown()
     }
 }
 
-void TaskManager::WorkerLoop(std::stop_token stoken)
+void TaskQueue::WorkerLoop(std::stop_token stoken)
 {
-    Logger::Debug("TaskManager: Worker thread started successfully");
+    Logger::Debug("TaskQueue: Worker thread started successfully");
 
     while (!stoken.stop_requested())
     {
@@ -66,14 +66,14 @@ void TaskManager::WorkerLoop(std::stop_token stoken)
             try {
                 task();
             } catch (const std::exception& e) {
-                Logger::Error(std::string("TaskManager: Uncaught exception in worker task: ") + e.what());
+                Logger::Error(std::string("TaskQueue: Uncaught exception in worker task: ") + e.what());
             } catch (...) {
-                Logger::Error("TaskManager: Unknown exception in worker task");
+                Logger::Error("TaskQueue: Unknown exception in worker task");
             }
         }
     }
 
-    Logger::Debug("TaskManager: Worker thread terminating gracefully");
+    Logger::Debug("TaskQueue: Worker thread terminating gracefully");
 }
 
 } // namespace app

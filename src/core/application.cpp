@@ -71,7 +71,7 @@ bool Application::Initialize() {
   Logger::Info("Application: Bootstrapping framework infrastructure");
 
   // Initialize auxiliary background foundations
-  m_taskManager.Initialize();
+  m_taskQueue.Initialize();
 
   // 0. Load config
   m_config.Load("config.json");
@@ -294,7 +294,7 @@ void Application::RenderUI() {
   ImGui::Text("Background Worker Pool Demonstration");
   if (ImGui::Button("Dispatch Heavy Task to Worker Thread")) {
     Logger::Info("MainThread: Enqueueing heavy computational task...");
-    m_taskManager.Enqueue([]() {
+    m_taskQueue.Enqueue([]() {
       Logger::Debug("WorkerThread: Task executing (simulating 1.5s heavy load)...");
       SDL_Delay(1500);
       Logger::Info("WorkerThread: Heavy load task completed successfully!");
@@ -390,7 +390,7 @@ void Application::Shutdown() {
 
   // Destroy in reverse order of initialization:
   // 0. Auxiliary background workers
-  m_taskManager.Shutdown();
+  m_taskQueue.Shutdown();
   m_audioManager.Shutdown();
 
   // 0b. Tray
