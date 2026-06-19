@@ -257,12 +257,18 @@ void Application::ProcessFrame() {
     return;
 
   // Begin Vulkan frame (acquires swapchain image)
-  if (m_vulkan.BeginFrame()) {
-    // Record ImGui primitives into Vulkan command buffer
-    m_vulkan.RenderDrawData(draw_data);
+  try {
+    if (m_vulkan.BeginFrame()) {
+      // Record ImGui primitives into Vulkan command buffer
+      m_vulkan.RenderDrawData(draw_data);
 
-    // End Vulkan frame and present to swapchain
-    m_vulkan.EndFrameAndPresent();
+      // End Vulkan frame and present to swapchain
+      m_vulkan.EndFrameAndPresent();
+    }
+  } catch (const std::exception &e) {
+    fprintf(stderr, "Vulkan frame error: %s — will rebuild swapchain\n", e.what());
+    fflush(stderr);
+    m_vulkan.SetSwapChainRebuild(true);
   }
 }
 
