@@ -108,6 +108,8 @@ private:
     uint32_t m_minImageCount = 2;
     bool m_swapChainRebuild = false;
     int m_vsyncMode = 1; // 0: FIFO, 1: Mailbox, 2: Immediate
+
+    static VkPresentModeKHR VSyncModeToPresentMode(int mode);
 };
 
 } // namespace app

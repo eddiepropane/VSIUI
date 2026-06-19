@@ -171,6 +171,19 @@ bool VulkanContext::CreateSurface(SDL_Window* window)
     return true;
 }
 // =============================================================================
+// Internal: VSyncModeToPresentMode
+// =============================================================================
+VkPresentModeKHR VulkanContext::VSyncModeToPresentMode(int mode)
+{
+    switch (mode)
+    {
+        case 0: return VK_PRESENT_MODE_FIFO_KHR;
+        case 2: return VK_PRESENT_MODE_IMMEDIATE_KHR;
+        default: return VK_PRESENT_MODE_MAILBOX_KHR;
+    }
+}
+
+// =============================================================================
 // Internal: SetupSwapchain
 // =============================================================================
 void VulkanContext::SetupSwapchain(int width, int height)
@@ -191,10 +204,7 @@ void VulkanContext::SetupSwapchain(int width, int height)
         m_physicalDevice, m_surface, requestSurfaceImageFormat,
         (size_t)IM_COUNTOF(requestSurfaceImageFormat), requestSurfaceColorSpace);
     // Select Present Mode based on configured m_vsyncMode
-    VkPresentModeKHR requestedMode = VK_PRESENT_MODE_MAILBOX_KHR;
-    if (m_vsyncMode == 0) requestedMode = VK_PRESENT_MODE_FIFO_KHR;
-    else if (m_vsyncMode == 1) requestedMode = VK_PRESENT_MODE_MAILBOX_KHR;
-    else if (m_vsyncMode == 2) requestedMode = VK_PRESENT_MODE_IMMEDIATE_KHR;
+    VkPresentModeKHR requestedMode = VSyncModeToPresentMode(m_vsyncMode);
 
     VkPresentModeKHR present_modes[] = { requestedMode, VK_PRESENT_MODE_FIFO_KHR };
     m_windowData.PresentMode = ImGui_ImplVulkanH_SelectPresentMode(
@@ -268,10 +278,7 @@ void VulkanContext::SetVSyncMode(int mode)
     m_vsyncMode = mode;
     if (m_surface != VK_NULL_HANDLE && m_physicalDevice != VK_NULL_HANDLE)
     {
-        VkPresentModeKHR requestedMode = VK_PRESENT_MODE_MAILBOX_KHR;
-        if (mode == 0) requestedMode = VK_PRESENT_MODE_FIFO_KHR;
-        else if (mode == 1) requestedMode = VK_PRESENT_MODE_MAILBOX_KHR;
-        else if (mode == 2) requestedMode = VK_PRESENT_MODE_IMMEDIATE_KHR;
+        VkPresentModeKHR requestedMode = VSyncModeToPresentMode(mode);
 
         VkPresentModeKHR present_modes[] = { requestedMode, VK_PRESENT_MODE_FIFO_KHR };
         VkPresentModeKHR newMode = ImGui_ImplVulkanH_SelectPresentMode(
