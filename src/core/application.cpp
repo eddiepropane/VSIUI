@@ -353,7 +353,10 @@ void Application::RenderUI() {
     configChanged = true;
 
   if (configChanged) {
-    m_config.Save("config.json");
+    app::Config configCopy = m_config;
+    m_taskQueue.Enqueue([configCopy]() {
+      configCopy.Save("config.json");
+    });
   }
   ImGui::Separator();
 
